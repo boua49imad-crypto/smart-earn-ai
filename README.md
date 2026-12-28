@@ -1,0 +1,1 @@
+# smart-earn-ai
