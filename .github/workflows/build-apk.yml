@@ -1,34 +1,30 @@
 name: Build APK
-
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-
+    branches: [ main ]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip Kotlin project
+        run: mkdir -p smart-earn-kotlin && unzip -o smart-earn-phase1-2026-12-29.zip -d smart-earn-kotlin
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: subosito/flutter-action@v2
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          channel: stable
-      - name: Create Android scaffold and copy app code
-        run: |
-          flutter create --org com.smartearn --project-name smart_earn_ai app_build
-          cp pubspec.yaml app_build/pubspec.yaml
-          mkdir -p app_build/lib
-          cp lib/main.dart app_build/lib/main.dart
-      - name: Build release APK
-        working-directory: app_build
-        run: |
-          flutter pub get
-          flutter build apk --release
-      - uses: actions/upload-artifact@v4
+          gradle-version: '8.9'
+      - name: Generate Gradle wrapper
+        working-directory: smart-earn-kotlin
+        run: gradle wrapper --gradle-version 8.9
+      - name: Build debug APK
+        working-directory: smart-earn-kotlin
+        run: ./gradlew assembleDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: Smart-Earn-AI-APK
-          path: app_build/build/app/outputs/flutter-apk/app-release.apk
+          path: smart-earn-kotlin/app/build/outputs/apk/debug/app-debug.apk
