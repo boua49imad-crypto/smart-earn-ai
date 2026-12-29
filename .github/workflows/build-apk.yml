@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip Kotlin project
-        run: mkdir -p smart-earn-kotlin && unzip -o smart-earn-v2.2.0-2026-12-29.zip -d smart-earn-kotlin
+        run: mkdir -p smart-earn-kotlin && unzip -o smart-earn-v2.5.0-2026-12-30.zip -d smart-earn-kotlin
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
